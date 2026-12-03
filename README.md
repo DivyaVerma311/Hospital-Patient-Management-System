@@ -24,6 +24,17 @@ PORT=5000
 
 There is an `.env.example` file you can refer to. If you already have a `.env` file, keep your current database settings and update it rather than replacing it.
 
+## Deploying to Render
+
+This repository includes a `render.yaml` Blueprint for the API service.
+
+1. Create a MongoDB database that is reachable from Render (for example, on MongoDB Atlas) and copy its connection string.
+2. In Render, choose **New → Blueprint**, connect this GitHub repository, and deploy the Blueprint from the `main` branch.
+3. When prompted, set `MONGO_URI` to the MongoDB connection string. Render generates `JWT_SECRET` and sets `JWT_EXPIRE` for the service.
+4. After the deploy succeeds, open the service URL. The `/` endpoint should return a message confirming the API is running.
+
+The service uses Render's assigned `PORT`; do not set a fixed port in the Render environment. Keep database credentials and other secrets in Render's environment settings, not in source control.
+
 ## Using the API
 
 Create an account at `POST /api/auth/register`, or log in at `POST /api/auth/login`. Both endpoints return a token. Include it when using the patient and admission endpoints:
